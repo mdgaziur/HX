@@ -7,6 +7,7 @@
 
 import Darwin
 import HXPlatform
+import Foundation
 
 public enum HostMemoryError: Error {
     case InvalidSize(Int)
@@ -23,7 +24,7 @@ public class HXHostMemory {
             throw HostMemoryError.InvalidSize(request)
         }
 
-        let (padded, overflow) = request.addingReportingOverflow(hxPlatformPageSize)
+        let (padded, overflow) = request.addingReportingOverflow(hxPlatformPageSize - 1)
         guard !overflow else { throw HostMemoryError.InvalidSize(request) }
         let size = padded & ~(hxPlatformPageSize - 1)
         
@@ -46,12 +47,17 @@ public class HXHostMemory {
         self.size = size
     }
     
-    func copyToMemory(offset: Int, data: [UInt8]) throws {
-        if offset < 0 || offset + data.count >= size {
-            throw HostMemoryError.OutOfBoundCopyOffset
+    func copyToMemory(offset: Int, data: some ContiguousBytes) throws {
+        try data.withUnsafeBytes { src in
+            guard offset >= 0, offset <= size, src.count <= size - offset else {
+                throw HostMemoryError.OutOfBoundCopyOffset
+            }
+            guard let from  = src.baseAddress else { return }
+            
+            let dest = base.advanced(by: offset)
+            dest.copyMemory(from: from, byteCount: src.count)
+            sys_icache_invalidate(dest, src.count)
         }
-        
-        base.advanced(by: offset).copyMemory(from: data, byteCount: data.count)
     }
     
     deinit {

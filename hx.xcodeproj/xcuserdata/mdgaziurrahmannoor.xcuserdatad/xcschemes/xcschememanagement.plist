@@ -21,11 +21,26 @@
 		<key>HXPlatform.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
+			<integer>3</integer>
+		</dict>
+		<key>PSCITest.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>4</integer>
+		</dict>
+		<key>UARTTest.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
 			<integer>2</integer>
 		</dict>
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
+		<key>767D55A130B20ED20051681D</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
 		<key>76B38BA6309F034100270005</key>
 		<dict>
 			<key>primary</key>

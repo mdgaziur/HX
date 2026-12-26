@@ -14,7 +14,7 @@ public let hxPlatformGIB: Int = 1024 * hxPlatformMIB
 public let hxPlatformTIB: Int = 1024 * hxPlatformGIB
 
 // Memory management related
-public let hxPlatformPageSize: Int = Int(getpagesize())
+public let hxPlatformPageSize = Int(getpagesize())
 
 // Registers
 public let hxPlatformRegX0: HXPlatformReg = HV_REG_X0
@@ -54,3 +54,15 @@ public let hxPlatformRegPC: HXPlatformReg = HV_REG_PC
 public let hxPlatformRegFPCR: HXPlatformReg = HV_REG_FPCR
 public let hxPlatformRegFPSR: HXPlatformReg = HV_REG_FPSR
 public let hxPlatformRegCPSR: HXPlatformReg = HV_REG_CPSR
+
+public let hxPlatformSysRegESREL1: HXPlatformSysReg = HV_SYS_REG_ESR_EL1
+public let hxPlatformSysRegFAREL1: HXPlatformSysReg = HV_SYS_REG_FAR_EL1
+public let hxPlatformSysRegELREL1: HXPlatformSysReg = HV_SYS_REG_ELR_EL1
+public let hxPlatformSysRegSPSREL1: HXPlatformSysReg = HV_SYS_REG_SPSR_EL1
+public let hxPlatformSysRegVBAREL1: HXPlatformSysReg = HV_SYS_REG_VBAR_EL1
+
+public let hxPlatformSysRegESREL2: HXPlatformSysReg = HV_SYS_REG_ESR_EL2
+public let hxPlatformSysRegFAREL2: HXPlatformSysReg = HV_SYS_REG_FAR_EL2
+public let hxPlatformSysRegELREL2: HXPlatformSysReg = HV_SYS_REG_ELR_EL2
+public let hxPlatformSysRegSPSREL2: HXPlatformSysReg = HV_SYS_REG_SPSR_EL2
+public let hxPlatformSysRegVBAREL2: HXPlatformSysReg = HV_SYS_REG_VBAR_EL2

@@ -43,39 +43,32 @@ public enum HXPlatformVMExit {
 }
 
 public struct HXPlatformSystemRegisterAccess {
-    let op0: UInt8
-    let op1: UInt8
-    let op2: UInt8
-    let crn: UInt8
-    let crm: UInt8
-    let rt: UInt8
-    let read: Bool
+    public let op0: UInt8
+    public let op1: UInt8
+    public let op2: UInt8
+    public let crn: UInt8
+    public let crm: UInt8
+    public let rt: UInt8
+    public let read: Bool
 }
 
 public struct HXPlatformMMIOAccess {
-    let addr: HXPlatformIPA
-    let accessSize: HXPlatformSyndromeAccessSize
-    let signExtend: Bool
-    let register: UInt8
-    let is64Bit: Bool
-    let isARSemantics: Bool
-    let wnr: HXPlatformWNR
-    let dfsc: HXPlatformDFSC
-    let lst: HXPlatformLoadStoreType
+    public let physAddr: HXPlatformIPA
+    public let virtAddr: HXPlatformIPA
+    public let accessSize: HXPlatformSyndromeAccessSize
+    public let signExtend: Bool
+    public let register: UInt8
+    public let is64Bit: Bool
+    public let isARSemantics: Bool
+    public let wnr: HXPlatformWNR
+    public let dfsc: HXPlatformDFSC
+    public let lst: HXPlatformLoadStoreType
 }
 
-public enum HXPlatformSyndromeAccessSize {
-    case byte, halfword, word, doubleword, unknown
+public enum HXPlatformSyndromeAccessSize: UInt8 {
+    case byte = 0b00, halfword = 0b01, word = 0b10, doubleword = 0b11
     
-    init(value: UInt8) {
-        self = switch value {
-        case 0b00: .byte
-        case 0b01: .halfword
-        case 0b10: .word
-        case 0b11: .doubleword
-        default: .unknown
-        }
-    }
+    public var size: Int { 1 << Int(rawValue) }
 }
 
 public enum HXPlatformWNR {
@@ -229,14 +222,14 @@ private func decodeRawExit(exit: HVRawVCPUExit) -> HXPlatformVMExit {
         return .cancelled
     case .vTimerActivated:
         return .vTimerActivated
-    case .unknown(let unknown_reason):
+    case .unknown:
         return .unknown(exit)
     case .exception:
         break
     }
     
     let esr = exit.syndrome
-    let ec = UInt8((esr >> 26) & 0x3FF)
+    let ec = UInt8((esr >> 26) & 0x3F)
     let iss = UInt32(esr & 0x1FF_FFFF)
     
     switch ec {
@@ -267,7 +260,7 @@ private func decodeDataAbort(_ exit: HVRawVCPUExit, _ iss: UInt32) -> HXPlatform
         return .mmioUndecodable(ipa: exit.physicalAddress, esr: exit.syndrome)
     }
     
-    let syndromeAccessSize = HXPlatformSyndromeAccessSize(value: UInt8((iss >> 22) & 0b11))
+    let syndromeAccessSize = HXPlatformSyndromeAccessSize(rawValue: UInt8((iss >> 22) & 0b11))!
     let syndromeSignExtend = ((iss >> 21) & 1) == 1
     
     let syndromeRegisterTransfer = UInt8(((iss >> 16) & 0b11111))
@@ -283,7 +276,8 @@ private func decodeDataAbort(_ exit: HVRawVCPUExit, _ iss: UInt32) -> HXPlatform
     }
     
     return .mmioAccess(HXPlatformMMIOAccess(
-        addr: exit.physicalAddress,
+        physAddr: exit.physicalAddress,
+        virtAddr: exit.virtualAddress,
         accessSize: syndromeAccessSize,
         signExtend: syndromeSignExtend,
         register: syndromeRegisterTransfer,

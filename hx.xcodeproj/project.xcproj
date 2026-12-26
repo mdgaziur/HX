@@ -10,7 +10,34 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/apple/swift-argument-parser.git",
+      "version": {
+        "up-to-next-major-version": "1.8.2",
+      },
+    },
+  ],
   "files": [
+    {
+      "kind": "folder",
+      "path": "TestGuests",
+      "target-membership": [
+        "HXCLI",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "HXCLI",
+          "exclusions": [
+            "PSCITest/Makefile",
+            "PSCITest/psci-test.S",
+            "UARTTest/Makefile",
+            "UARTTest/uart-test.S",
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "HXCore", "target-membership": [ "HXCore" ] },
     { "kind": "folder", "path": "HXCoreTests", "target-membership": [ "HXCoreTests" ] },
     { "kind": "folder", "path": "HXCLI", "target-membership": [ "HXCLI" ] },
@@ -139,6 +166,8 @@
       "product": "Products/HXCLI",
       "product-type": "tool",
       "dependencies": [
+        { "kind": "package", "package": "swift-argument-parser", "product-name": "ArgumentParser" },
+        "PSCITest",
         "HXCore",
       ],
       "build-phases": [
@@ -153,6 +182,13 @@
           "kind": "copy",
           "name": "Embed Frameworks",
           "bundle-base-path": "frameworks-directory",
+        },
+      ],
+      "package-product-members": [
+        {
+          "package": "swift-argument-parser",
+          "product-name": "ArgumentParser",
+          "build-phase": { "build-phase": "frameworks" },
         },
       ],
       "build-settings": {
@@ -237,6 +273,57 @@
         "SWIFT_EMIT_LOC_STRINGS": "NO",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
+      },
+    }, {
+      "name": "PSCITest",
+      "id": "764AC55A30A836C700D8B992",
+      "kind": "aggregate",
+      "build-phases": [
+        {
+          "kind": "script",
+          "name": "Run Script",
+          "log-environment-variables": true,
+          "input-paths": [
+            "$(SRCROOT)/TestGuests/PSCITest/link.ld",
+            "$(SRCROOT)/TestGuests/PSCITest/psci-test.S",
+          ],
+          "output-paths": [
+            "$(SRCROOT)/TestGuests/PSCITest/build/psci-test.bin",
+          ],
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": "make -C \"$SRCROOT/TestGuests/PSCITest\"\n",
+        },
+      ],
+      "build-settings": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+      },
+    }, {
+      "name": "UARTTest",
+      "id": "767D55A130B20ED20051681D",
+      "kind": "aggregate",
+      "build-phases": [
+        {
+          "kind": "script",
+          "name": "Run Script",
+          "log-environment-variables": true,
+          "input-paths": [
+            "$(SRCROOT)/TestGuests/UARTTest/link.ld",
+            "$(SRCROOT)/TestGuests/UARTTest/uart-test.S",
+          ],
+          "output-paths": [
+            "$(SRCROOT)/TestGuests/UARTTest/build/uart-test.bin",
+          ],
+          "shell": "/bin/sh",
+          "script": "make -C \"$SRCROOT/TestGuests/UARTTest\"\n",
+        },
+      ],
+      "build-settings": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
       },
     },
   ],
