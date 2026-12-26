@@ -15,8 +15,8 @@ class HXGIC {
   init() throws {
     gicConfig = hvGICConfigCreate()
 
-    try hvGICConfigSetDistributorBase(config: gicConfig, base: 0x0800_0000)
-    try hvGICConfigSetRedistributorBase(config: gicConfig, base: 0x080A_0000)
+    try hvGICConfigSetDistributorBase(config: gicConfig, base: HXMemoryMap.gicDistributorBase)
+    try hvGICConfigSetRedistributorBase(config: gicConfig, base: HXMemoryMap.gicRedistributorBase)
     try hvGICCreate(config: gicConfig)
 
     distSize = UInt64(try hvGICGetDistributorSize())
