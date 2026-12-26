@@ -6,16 +6,16 @@
 //
 
 class HXPSCI32: HXStandardSecureCall {
-  func handleStandardSecureCall(_ call: HXSMCCCCall) throws -> HXSMCCCCallResult {
-    return switch call.functionNumber {
-    case 0x00:
-      .values(x0: 0x0001_0001)
-    case 0x08:
-      .noReturn(.systemOff)
-    case 0x09:
-      .noReturn(.systemReset)
-    default:
-      HXSMCCCCallResultNotSupported
+    func handleStandardSecureCall(_ call: HXSMCCCCall) throws -> HXSMCCCCallResult {
+        return switch call.functionNumber {
+        case 0x00:
+            .values(x0: 0x0001_0001)
+        case 0x08:
+            .noReturn(.systemOff)
+        case 0x09:
+            .noReturn(.systemReset)
+        default:
+            HXSMCCCCallResultNotSupported
+        }
     }
-  }
 }

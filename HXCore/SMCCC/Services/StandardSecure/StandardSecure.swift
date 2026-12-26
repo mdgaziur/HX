@@ -6,18 +6,18 @@
 //
 
 protocol HXStandardSecureCall {
-  func handleStandardSecureCall(_ call: HXSMCCCCall) throws -> HXSMCCCCallResult
+    func handleStandardSecureCall(_ call: HXSMCCCCall) throws -> HXSMCCCCallResult
 }
 
 struct HXSMCCCStandardSecureService: HXSMCCCService {
-  var svcIndex: Int = 4
+    var svcIndex: Int = 4
 
-  func handleSMCCCServiceCall(_ call: HXSMCCCCall) throws -> HXSMCCCCallResult {
-    return switch call.functionNumber {
-    case 0x00...0x1F:
-      try HXPSCI32().handleStandardSecureCall(call)
-    default:
-      HXSMCCCCallResultNotSupported
+    func handleSMCCCServiceCall(_ call: HXSMCCCCall) throws -> HXSMCCCCallResult {
+        return switch call.functionNumber {
+        case 0x00...0x1F:
+            try HXPSCI32().handleStandardSecureCall(call)
+        default:
+            HXSMCCCCallResultNotSupported
+        }
     }
-  }
 }
